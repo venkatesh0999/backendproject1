@@ -1,0 +1,19 @@
+server: {port: 8080}
+spring:
+  application: {name: api-gateway}
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]': {allowedOrigins: "*", allowedMethods: "*", allowedHeaders: "*"}
+      routes:
+        - {id: notification, uri: "lb://notification-service", predicates: ["Path=/api/notifications/**"]}
+        - {id: feedback, uri: "lb://feedback-service", predicates: ["Path=/api/feedback/**"]}
+        - {id: contractor, uri: "lb://contractor-service", predicates: ["Path=/api/auth/**,/api/contractors/**"]}
+        - {id: equipment, uri: "lb://equipment-service", predicates: ["Path=/api/equipment/**"]}
+        - {id: rental, uri: "lb://rental-service", predicates: ["Path=/api/rentals/**"]}
+        - {id: dispatch, uri: "lb://dispatch-service", predicates: ["Path=/api/dispatches/**"]}
+jwt: {secret: "${JWT_SECRET:buildasset-super-secret-key-change-me-32chars!}"}
+eureka:
+  client: {service-url: {defaultZone: "${EUREKA_URL:http://localhost:8761/eureka}"}}
+  instance: {prefer-ip-address: true}
